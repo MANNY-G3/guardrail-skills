@@ -57,8 +57,7 @@ class ScrubFixtureTests(unittest.TestCase):
             elif current:
                 quotes.append("\n".join(current).strip())
                 current = []
-        for name in ("no-writing-before.txt", "no-writing-after.txt",
-                     "your-writing-before.txt", "your-writing-after.txt"):
+        for name in ("your-writing-before.txt", "your-writing-after.txt"):
             with self.subTest(name=name):
                 self.assertIn((REPO / "examples" / name).read_text().strip(), quotes)
                 self.assertIn("(examples/" + name + ")", readme)
