@@ -1,0 +1,31 @@
+# Runs the repo's tests on every pull request and on every push to main.
+# The tests need only Python 3, bash and jq, which GitHub's Linux runner has.
+
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+# A newer push to the same branch cancels the run it replaces.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+# Read-only: the job checks out the code and changes nothing.
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Script and hook tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Run the tests
+        run: python3 -m unittest discover -s tests
