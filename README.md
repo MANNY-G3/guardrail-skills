@@ -1,6 +1,6 @@
 # guardrail-skills
 
-Four small guardrails for AI agents that write and code. Each one is a text file your agent reads, plus at most a short script. Run one as a **skill** (the agent decides when) or as a **hook** (your tooling runs it every time).
+Four small guardrails for AI agents that write and code. Each one is a text file your agent reads, plus a short script or two. Run one as a **skill** (the agent decides when) or as a **hook** (your tooling runs it every time).
 
 | Guardrail | The problem it solves |
 | --- | --- |
@@ -11,8 +11,8 @@ Four small guardrails for AI agents that write and code. Each one is a text file
 
 ## Safe to run
 
-- **Zero dependencies, local only:** five Python standard-library scripts (1,205 lines), one `bash`/`jq` hook (203 lines), and four instruction files. No network calls, file writes, accounts, or keys.
-- **Tested offline:** 124 tests cover the scripts and hook (`python3 -m unittest discover -s tests`).
+- **Zero dependencies, local only:** two Python standard-library scripts (816 lines), two `bash`/`jq` hooks (356 lines), and four instruction files. No network calls, accounts, or keys. The scripts and hooks write no files, and the one file slop-scrub asks your agent to save is your own voice file.
+- **Tested offline:** 128 tests cover the scripts and hooks (`python3 -m unittest discover -s tests`).
 
 ## slop-scrub
 
@@ -20,49 +20,17 @@ The whole point of this skill is to help you take your writing and have your AI 
 
 **The problem.** You ask your AI for a draft and it sounds nothing like you. It can read like an AI wrote it, and readers hear that.
 
-**What it does.** Two jobs. It runs 14 checks on any draft: claims with no source, stock words, em dashes, sentences that all run the same length. And it writes a piece from three to five things that happened, plain if you give it none of your writing and in your voice if you give it two or three finished pieces.
+**What it does.** Two jobs. It runs 14 checks on any draft: claims with no source, stock words, em dashes, sentences that all run the same length. And it writes a piece in your voice on any topic, but only after it has learned your voice from three or more pieces you wrote and you've said its test pieces sound like you.
 
 ### Proof
 
-Same AI model, same request, with and without the skill. Nobody edited any of the four texts. AI writing detectors can flag a draft that reads like an AI wrote it, so each text has a score from one of the leading ones, scanned on 2026-11-23. The author is the maintainer of this repo.
+Same AI model, same request, with and without the skill. Nobody edited either text. AI writing detectors can flag a draft that reads like an AI wrote it, so each text has a score from one of the leading ones, scanned again on 2026-11-30. The author is the maintainer of this repo. The pair below was written on 2026-11-21 by the skill's earlier version, which worked from one post of his. The skill now asks for three or more of your pieces, and your yes on its test pieces, before it writes.
 
 **The request:** a short post telling founders what slop-scrub is and how to get it. It came with six plain facts and three things that happened.
 
-The drafts without the skill were each written once. Each piece with the skill is the highest-scoring of several written the same way in the larger test below, so read it as the best case. Of the 8 written from this request with no samples, 7 scored human, and all 4 written with one post of the author's did too. A comparison like this can also come out the other way, with the draft written without the skill scoring higher.
+The draft without the skill was written once. The piece with the skill is the highest-scoring of four written the same way that day, and all four scored human, so read it as the best case. A comparison like this can also come out the other way, with the draft written without the skill scoring higher.
 
-#### 1. No writing given
-
-**Without the skill: 0% human** (81% AI, 19% mixed) · [text](examples/no-writing-before.txt)
-
-<details><summary>Read the draft</summary>
-
-> One evening in November I checked my AI's drafts by hand, one at a time. Draft 14 came back marked 100% AI. So did draft 17. I didn't check the rest of the batch. I could see they were full of em dashes.
->
-> The first draft that came back reading as mine was 113 words long. It was built from sentences I'd typed myself.
->
-> That's the problem slop-scrub is for. It's a checklist for AI writing. I made it and I keep it up. It's free and open source on GitHub, so it costs $0 and anyone can change it.
->
-> Here's how it works. Before a draft goes out, your AI assistant runs all 14 checks on it. It takes out em dashes and banned words like "delve." It flags any statistic that has no source.
->
-> It can also read 2 or 3 pieces you really wrote, so the draft sounds like you. If you don't give it any, it won't make up a voice for you.
->
-> If you're a founder who uses AI to help you write, you can get it today. Search for slop-scrub on GitHub.
-
-</details>
-
-**With the skill: 99.8% human** · [text](examples/no-writing-after.txt)
-
-<details><summary>Read the piece</summary>
-
-> slop-scrub is a free, open-source checklist for AI writing that I made, and founders who use AI to help them write can get it on GitHub.
->
-> One evening in November I checked drafts from my AI by hand, one at a time. Draft 14 and draft 17 both came back marked 100% AI. I didn't check the rest of that batch, because I could see they were full of em dashes. slop-scrub removes em dashes and banned words such as "delve".
->
-> The first draft that came back reading as mine was 113 words long, and it was built from sentences I had typed myself.
-
-</details>
-
-#### 2. Your writing given
+#### Your writing given
 
 Here the author also sent one post of his own, on another subject (cold outreach). Two lines from it:
 
@@ -98,9 +66,7 @@ Here the author also sent one post of his own, on another subject (cold outreach
 
 </details>
 
-Three AI readers saw that last piece with no name on it, and all three matched it to its author. About 1 word in 100 sits in a run of three or more words taken from his sample, so it carries his habits and leaves his old sentences alone.
-
-**The larger test.** 24 fresh AI writers that had only this skill wrote with no samples, and 23 of the 24 pieces scored human. Another 24 wrote from an author's samples, for two authors and three kinds of piece. All 24 scored human, and three AI readers that saw no names matched all 24 to the right author. That was one day of scanning (41 rounds, about 500 scans), pieces of 100 to 220 words and one detector. Treat it as evidence about how the text reads and never as a promise about any detector.
+**The test of this version.** On 2026-11-30, fresh AI writers that had only this skill and an author's voice file wrote 16 pieces for two authors, on subjects their samples don't cover, from 71 to 489 words (12 before a round of wording fixes to the skill, 4 after). 14 of the 16 scored human. Both misses came from one request, a post of about 400 words that was mostly a list of test results. Three AI readers that saw no names matched all 12 pieces they were shown to the right author, and called 8 natural and 4 overdone. The voice files were built by the skill's Setup from four pieces per author, and the test stamped the approval that Setup asks the author for. That was one afternoon, two authors and one detector. Treat it as evidence about how the text reads and never as a promise about any detector.
 
 ### Use it
 
@@ -110,10 +76,20 @@ mkdir -p ~/.claude/skills && cp -R skills/slop-scrub ~/.claude/skills/
 ```
 
 1. **Check a draft.** Type `/slop-scrub` and paste the draft.
-2. **Get a piece written.** Give it three to five things that happened, a sentence each.
-3. **Get it in your voice.** Add two or three finished pieces of your own. This is the way we recommend.
+2. **Teach it your voice, once.** Give it three or more pieces you wrote, at two lengths or more. It writes test pieces on other topics at three lengths and keeps going until you say they sound like you.
+3. **Get a piece in your voice.** Say what happened and what you think. It writes from your approved voice file.
 
-Codex: copy the folder to `~/.agents/skills/` and use `$slop-scrub`. Any other tool: paste `SKILL.md`, below its `---` header, into your custom instructions. Every mode, the local lint and the hook examples: [docs/slop-scrub.md](docs/slop-scrub.md).
+Codex: copy the folder to `~/.agents/skills/` and use `$slop-scrub`. Any other tool: paste `SKILL.md`, below its `---` header, into your custom instructions. How it learns your voice, the [hook](docs/slop-scrub.md#as-a-hook-in-claude-code-and-codex) that tells your agent to use the skill when you ask for writing, the local lint and the commit examples: [docs/slop-scrub.md](docs/slop-scrub.md).
+
+The most reliable way to call the skill is to say "use slop-scrub" in your ask. To have your agent reach for it on its own, paste these lines into the instruction file it loads every session (`CLAUDE.md` in Claude Code, `AGENTS.md` in Codex):
+
+```md
+Run the slop-scrub skill on any text a person will read before you hand it over.
+Write in my voice only from an approved VOICE.md, and run the skill's Setup first if there isn't one.
+Never invent a fact, number or opinion for me.
+```
+
+**Is it working?** Ask Claude Code "What skills are available?" or type `/slop-scrub`, and in Codex type `/skills` to see it listed. Then paste one sloppy sentence with "use slop-scrub", and you should get a report on all 14 checks.
 
 **Results depend on the writing you give it.** They also vary by model, request and detector, and no score is a promise. Test it on one of your own drafts and judge the result yourself before you rely on it. If an install step fails, stop and delete what you copied.
 

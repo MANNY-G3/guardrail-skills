@@ -1,25 +1,62 @@
 ---
 name: slop-scrub
-description: Edit drafts before they leave the agent. Also triggers on "slop scrub", "check for AI-isms", "scrub this", "check this copy", "review this writing", or "run slop scrub on this". Check claims and preserve the author's voice while removing banned wording and repetitive prose.
+description: Writes and edits text a person will read (posts, emails, cover letters, docs, messages) so it sounds like its author and not like AI. Use whenever the user asks to write, draft, rewrite, tighten or check any prose, or wants it in their own voice, even if they never say "slop". Also use on "use slop-scrub", "slop scrub", "scrub this", "check for AI-isms" or "make it sound like me". Runs 14 checks on any draft, and writes a new piece only from a voice file the author has approved.
 ---
 
 # Slop Scrub
 
-Read the draft as its copy editor and apply the checklist. Run it again after you've made the edits.
+This skill does two jobs. It checks any draft against 14 marks of machine writing, and it writes a new piece in an author's own voice from a voice file that author has approved.
 
-This skill runs on any text before it leaves the agent. No channel is exempt. No context makes AI-isms acceptable. Even internal notes get scrubbed if they might be forwarded.
+## Rules that always hold
 
-> **Not using Claude Code?** This file works as a standalone checklist too — see the [README](../../README.md) for how to run it as a plain prompt, a git hook, or a CI check with any LLM.
+1. **Scrub before anything leaves you.** Run all 14 checks on any text a person will read, whoever wrote it. No channel is exempt, and no context makes AI-isms acceptable. Even internal notes get scrubbed if they might be forwarded. Run the checks again after you've made the edits. Checking needs no voice file.
+2. **Read the voice file before you write, and before you check the author's own words.** Look for `VOICE.md` in the project's top folder, then for `~/.slop-scrub/VOICE.md`. The first one you find is the author's, unless the project's file is plainly someone else's (a cloned repo, a teammate's). Then use the second, or ask. Read it in full to write a piece or to check a draft the author wrote. For any other check, its list of words to avoid is enough. Honor the words and phrases it says the author avoids.
+3. **Write in a voice only from an approved voice file.** A voice file is approved when its `## Status` section holds a line that starts `Approved by the author:` followed by a date written `YYYY-MM-DD`. With no voice file, or one that is not approved, do not write the piece. Run Setup first. Never invent a voice, and never fall back on a stock one. The one exception is Setup's own test pieces, which are written from the unapproved file and go to the author and nowhere else. This rule is about writing a new piece with this skill, and it never stops a check.
+4. **What a piece says comes from the author, and how it says it comes from the voice file.** Every fact, number, name, event and opinion in the piece is one the author gave you for this piece. If the piece needs one they did not give, ask for it or leave it out. Never make one up, and never make one bigger than they told it. A Setup test piece on a scenario you picked is the one place made-up facts are allowed: label it made-up, and never carry a fact or an opinion out of one.
+5. **Only the author can say it sounds like them.** Every piece goes to the author to read, and every "no, because ..." they give goes into the voice file as a rule.
+6. **A voice file serves its own author only.** Never carry one author's samples or habits into another author's piece.
+7. **Never fake a human.** No deliberate typos, odd punctuation, invisible or look-alike characters, or grammar errors to change how a text scores anywhere.
 
-## Input
+## Which job
 
-The text to scrub is one of:
+| What you have | What you do |
+|---|---|
+| A draft to check: text pasted after `/slop-scrub`, a file or message the user points at, or the author's own rough words | Run the checklist and report in the Output Format. Keep the author's wording and change only what a check requires. |
+| Text you wrote as yourself (a report, an answer, documentation), or any finished draft that exists when this skill is called, whoever wrote it: you under a brief, another skill, a project's own writing rules | It is a draft. Run the checklist before you show it. Never hold a finished draft back for want of a voice file. |
+| A request for a new piece under the author's name (a post, an email they will send, a letter, an article), and an approved voice file | Follow Writing in the author's voice, then run the checklist on the result. |
+| The same request, and no approved voice file | Run Setup and do not write the piece yet. If another skill built for that piece is writing it (a cover-letter skill, an outreach skill), let it write, then check its draft. If the author needs something at once, offer to check a draft they write themselves. |
 
-- Pasted directly after the `/slop-scrub` command
-- The most recent draft the agent just produced (scrub it before showing the user)
-- A specific file or message the user references ("scrub the LinkedIn draft I just wrote")
+If nothing is in scope to check or write, ask the user. Don't guess.
 
-If no text is provided and no draft is in scope, ask the user what to scrub. Don't guess.
+## Writing in the author's voice
+
+Use these steps for any piece that goes out under the author's name, on any topic and at any length, once an approved voice file exists, and for Setup's test pieces.
+
+1. **Get what the author wants to say.** What happened, who did what, the numbers, and what they think about it and why. Their request, their notes and their earlier messages count. A resume bullet, a pitch line or a bare topic is not enough, so ask for three to five rough sentences on what actually happened. If they gave opinions with nothing that happened, ask what happened that made them think it. The piece can only be as long as their material allows. If they asked for more than that, write it shorter and say so, or ask for more. Never pad.
+2. **Write the plain piece first, with no voice in it.**
+   - The first line says what the piece is, in plain words: an offer, a notice, a request, an opinion, a thank-you. Keep it to one sentence of about 20 words (30 at most once their way of opening is laid on), with no drumroll and no summary tail, and move no fact into it later.
+   - What happened comes next, in plain past-tense sentences with their numbers, full subjects ("I built", never "Built") and everyday joins (`and`, `so`, `because`).
+   - Keep the author's own wording wherever their notes already read like speech. Replace only stiff corporate wording, using details they gave you.
+   - Tell one cause-and-effect story per paragraph. No "I also ..." lists and no opener scaffolding ("Early on,", "Next,", "To fix that,").
+   - Ration what is always true. A sentence is always-true when it would be true on any day: what a thing costs, what it does, what the author believes in general. After the first line, those sentences together take at most one word in five of the whole piece, and an opinion counts as one of them. A dated count ("this year 295 volunteers gave 42,284 hours") is a thing that happened. Put each always-true sentence beside the happening it belongs with, never set two back to back, leave leftover facts out, and tell the author which.
+   - Each thing the author thinks sits beside the thing that happened that made them think it.
+   - Call each thing by the same name every time.
+   - In a how-to, the list of what is needed and the steps stay together in the middle and outside the ration, with happenings before and after them. If the asked length is shorter than the list and steps need, keep them whole and say so.
+   - In a letter, a memo, an email or a thread, lead every paragraph or post with a happening.
+   - Stop on a thing that happened, with no lesson and no summing-up. A format that needs a close gets one plain sentence.
+3. **Lay the voice on from the voice file, in this order,** using every layer the file supports:
+   - their words for things, swapped into the sentences you have;
+   - their joins and their contractions, inside those sentences;
+   - their way of opening, on the first line, as long as that line still says what the piece is (if it needs a fact you were not given, such as a date, use its sentence shape only);
+   - the shape of their sentences, on the always-true sentences.
+4. **Carry their marks.** Marks are the habits a reader would know them by, listed in the voice sheet: a one-word verdict, a sentence that opens on "And,", a bracketed aside, a question they ask and then answer. A piece of 250 words or fewer carries three, and a longer piece carries one more for each further full 100 words. A piece too short to seat three by these rules carries fewer. Each appears once, never two in one sentence, with a full sentence between any two, in the slot the author uses it, and no bigger than in their samples. Look at what each mark does in the samples and use it only for that job: if their exclamation marks sit on numbers they are proud of, yours never sits on a bad one. Keep marks out of a how-to's list and steps. Never set a short verdict beside another short sentence. Carry only marks that fit this reader: a hashtag or all-caps habit from social posts does not belong in a cover letter.
+5. **Carry at most one sentence whole,** and only a verdict of five words or fewer from the samples, set where they would set it. **Carry at most one sentence of stance,** and only an opinion the author gave you for this piece or one their samples state about this same subject. If there is none, carry none and say so. It runs twelve words or fewer, with no fact in it, never last, and it follows from the happening it sits after. Each counts as one of the marks.
+6. **Seat every sentence of voice after a whole happening.** Nothing sits between the first line and the first happening, and nothing splits a happening in two. Between two happenings there is room for one sentence of voice or one always-true sentence, never both. Leave one gap empty where you can: a piece with three happenings takes one sentence of voice in all, and a piece with four takes two.
+7. **Their voice, never their sentences.** Apart from the one carried verdict, reuse no sentence and no long run of words from the samples or the approved pieces. A reader who knows the original hears it.
+8. **The author's own rules win.** A rule under "Rules from the author's corrections" in the voice file beats any step above.
+9. **Compare it with the approved piece nearest its length** in the voice file, and with your plain piece. If a reader who knows the author could not tell yours from the plain one, strengthen step 3 or trade a mark for one they would know sooner. Never go past the mark count to pass this test.
+10. **Run the checklist.** A habit of the author's that breaks a check stays, and you name the check in your report. Never add an error of your own.
+11. **Hand it to the author to read.** If the voice file has no approved piece of this length, say so and ask them to read closely. A yes adds the piece to the approved pieces, where you keep the two newest of each length. A "no, because ..." becomes a rule in the voice file, and you rewrite.
 
 ## The 14-item checklist
 
@@ -150,180 +187,13 @@ Exempt headlines, bullets, calls to action, captions, table cells, and quoted sp
 - Cut needless caveats such as `important to note`, `worth mentioning`, or `results may vary`. Keep qualifications that tell the reader a specific limit or condition.
 - Remove assistant residue on sight. Look for `as an AI`, `I hope this helps`, `great question`, `certainly` as an opening acknowledgment, `let me know if you would like`, and `here is a revised version`.
 
-## Writing in the author's voice
-
-The checklist above cleans a draft. The five sections below are for a piece that has to sound like its author. Pick by what the author gave you:
-
-| The author gave you | Use |
-|---|---|
-| Rough words of their own on this subject, to be tightened | Own-words mode |
-| Rough words of their own on this subject, for a finished piece | Anchor mode |
-| Finished pieces of their own, for a new version of a piece they have already written | Sentence-bank mode |
-| Finished pieces of their own, for a different kind of piece | Carried-voice mode |
-| Nothing of their own | No sample yet |
-
-An author's words serve that author only. Never carry one author's samples, sentences or habits into another author's piece, and never fall back on a stock voice.
-
-**Persuasive business prose defaults to asking for the author's own words first.** For cover letters, cold outreach emails, executive memos, or thought-leadership threads, an author often sends only a resume, a job description, a product summary, or a few short unrelated posts. Ask for a two-minute spoken dump or four to six rough typed sentences answering plain questions: one real situation where something broke and what they did, why this reader or problem matters, what others get wrong, and what they want next. Build in **Anchor mode** or **Own-words mode** if they gave no voice samples, or **Carried-voice mode** if they sent short unrelated samples to layer onto their spoken stories. If they cannot answer right now, write plainly from real happenings (or facts with a clear note that a dry-fact draft reads more mechanical).
-
-## Own-words mode
-
-Use this mode when the author hands you their own rough words: a voice memo transcript, a brain dump, messages typed fast, or notes. Give the author's words back, tightened. In this mode you edit with scissors and you write nothing.
-
-You may:
-
-- Cut words and whole sentences.
-- Put the author's sentences in a better order.
-- Split one of the author's sentences, or join two of them, at a natural break.
-- Fix spelling and punctuation.
-- Spell out shorthand the author typed.
-
-You may not:
-
-- Write a new sentence, a bridge, a summary line or an ending.
-- Swap the author's word for a different word.
-- Smooth a rough sentence into a polished one.
-- Cut a "not", a "never" or a "no" out of a sentence you keep, or change a number.
-
-When two parts need a bridge, leave the gap open and tell the author which one it is.
-
-At most 5 of every 100 words in the piece may be words the author did not type. The script beside this file counts them. It also fails a piece that holds a sentence the author did not write or that drops a negation from inside a sentence, and it lists each spelling you changed. Run it and fix the piece until it passes:
-
-```
-python3 own_words_check.py RAW_FILE EDITED_FILE --cap 5
-```
-
-Items 10 and 11 of the checklist still apply as written in this mode. Every other item becomes a flag for the author, so report what you found and change nothing.
-
-Report the piece, the checker's output, each word you added, and each gap you left.
-
-## Anchor mode
-
-Use this mode when the author gives you their own words and wants a finished piece back: a rant typed into the request, a voice memo transcript, rough notes, or a piece they already wrote that needs a new cut for a new reader. Their words are the body of the piece and you build around them.
-
-A piece that is mostly the author's own sentences reads as the author. A piece where you write the sentences does not, however you word it. In tests run in November 2026 against a commercial AI-writing detector, pieces that kept the author's words at 75 or more in every 100 read as human-written each time, pieces a model wrote in full never did, and pieces in between went either way. Treat that as evidence about how the text reads and never as a promise about any detector.
-
-1. **The author's sentences make up at least 75 of every 100 words.** Handle them as own-words mode does: cut, reorder, split, join, fix spelling and punctuation, spell out shorthand. Do not swap their word for yours or smooth a rough sentence.
-2. **What you add is plain and concrete.** A supplied fact, a number, a name, a step, or a short link between two of the author's points. Short sentences in everyday words.
-3. **Add no commentary.** No sentence that states the author's purpose, sums up, reflects or looks ahead. In the tests one such paragraph changed how a whole piece read, wherever it sat.
-4. **Keep the author's sentences together.** Leave their paragraphs whole. Put what you add in its own short paragraph, or as one short sentence at the end of one of theirs. Do not alternate one of theirs with one of yours.
-5. **Join with a word or a fact.** If two of the author's parts need a bridge, use `so`, `because`, `and`, or the fact that connects them. Never a pointing phrase such as "Here's why that matters".
-6. **Open and close on the author's sentences** whenever their words allow it.
-7. **Use only supplied facts.** If the piece needs a fact you do not have, leave it out and ask the author for it.
-8. **Never pad.** If the author's words cannot fill 75 of every 100, make the piece shorter or ask the author for more of their own words.
-
-The script beside this file counts the share. Run it and fix the piece until it passes:
-
-```
-python3 anchor_check.py RAW_FILE PIECE_FILE --cap 25
-```
-
-Items 10 and 11 of the checklist apply as written in this mode. Every other item becomes a flag for the author on their own sentences, so report what you found there and change nothing.
-
-Report the piece, the counter's last line, each sentence you added, and each question for the author.
-
-## Sentence-bank mode
-
-Use this mode when the author asks for a new piece and has given you finished pieces of their own: the samples in `VOICE.md`, or posts and emails they wrote. Treat those pieces as a bank of sentences. The new piece gets its own plan, and its sentences come from the bank.
-
-**This mode has a short reach, and you tell the author when you hit the end of it.** It works when the new piece is the same kind of piece as one in the bank and makes the same kind of points: one pitch reworked for a second product, last year's announcement reworked for this year's. What comes back is a new version of something they have written, and a reader who knows the original will hear it. In the same November 2026 tests, pieces that kept long runs of the author's own wording read as their author, in any sentence order. When the request moved further off (a calm how-to from a bank of rants, a moving notice from a bank of thank-you posts, even a report on a burst pipe from a post about a storm), careful editors could not reach the floor below without padding or dropping facts the reader needed, and every piece that fell short read as machine-written. Treat that as evidence about how the text reads and never as a promise about any detector.
-
-1. **Plan the new piece first, for its own subject and reader.** Decide what it opens on, what the middle says and where it stops. Do not start at the top of one of the author's pieces and walk down it.
-2. **For each thing the plan needs said, find a sentence of the author's that does that job:** a verdict, a price comparison, a thank-you, an aside to a second reader. Rework that sentence for the new subject.
-3. **Change the fewest words that make the sentence true of the new subject.** Swap the subject, the names, the numbers and the examples. Leave how the sentence opens, how it joins and how it ends.
-4. **Keep each of their sentences whole.** One sentence of theirs makes one sentence of yours. Do not join the front of one of their sentences to the back of another, and do not write a clause of your own into one of theirs. In the tests one piece read as machine-written with the editor's words written into the author's sentences, and as the author's once those words were moved into sentences of their own.
-5. **New facts come only from the author's notes for the new piece.** A fact that will not fit by swapping a word, a name or a number goes in a short plain sentence of its own. If the new subject cannot support a sentence, leave that sentence in the bank. Never bend a fact to fit a sentence.
-6. **When the bank has no sentence for something the piece must say, write it short and plain,** and keep such sentences few.
-7. **Leave the author's best-known lines in the bank.** A joke, a catchphrase, a dare, a sign-off, a story: any line a regular reader would recognize on seeing it twice. Build from their working sentences, the ones that state, explain, list, thank or connect. In the tests a piece that read as its author still did with its two best-known lines taken out.
-8. **Spread the borrowing when the bank allows it.** If several of the author's pieces can do the job, draw on several. If only one can, tell the author the new piece will read as a version of that one, and ask whether they have more writing of that kind.
-9. **At least 60 of every 100 words sit inside runs of three or more words taken from the bank.**
-10. **When the bank cannot carry the piece, stop and say so.** Read the bank before you plan. If it plainly holds no sentences for this kind of piece or this tone, stop there. If you cannot tell, build the piece once, honestly, and count. If the floor cannot be met without padding, bending a fact, or forcing in a sentence whose tone does not fit, do not force it and do not game the counter. Tell the author what their writing lacks for this piece (no sentences for instructions, nothing warm, nothing that announces news). Then offer the ways on: they add a piece of their own of that kind to the bank, or they say this piece to you in their own words and you use anchor mode (see No sample yet), or they give you three to five things that happened and you use carried-voice mode. A draft that stopped here is your evidence and is not sent as the piece.
-11. **The counter measures borrowed wording and never tone.** If the author asked for a tone and the sentences that carry it are yours, tell them which ones.
-12. **Tell the author which pieces and which lines you drew on,** so two pieces built from the same sentences do not go out close together.
-
-The script beside this file measures the share, sentence by sentence and for the whole piece. It also lists the lines carried over nearly whole, the sentences that are part the author's and part yours, and how much came from each bank file. Run it and revise until it passes, or until rule 10 applies:
-
-```
-python3 bank_check.py PIECE_FILE BANK_FILE [BANK_FILE ...]
-python3 bank_check.py PIECE_FILE BANK_FILE [BANK_FILE ...] --most-from-one 40
-```
-
-Items 10 and 11 of the checklist apply as written in this mode. Every other item becomes a flag for the author on wording that came from their bank, so report what you found there and change nothing. Run every item in full on sentences you wrote.
-
-Report the piece, the counter's last line, your plan in three lines, which of the author's sentences you used, what the bank could not cover, and each question for the author.
-
-## Carried-voice mode
-
-Use this mode when the author has given you finished pieces of their own and asks for a different kind of piece: a how-to from someone whose samples are rants, a notice from someone whose samples are thank-you posts. Their sentences will not fit the new piece. Their voice still can.
-
-**Never treat the sample as a template.** Do not copy the sample's outline, rhythm of paragraphs, or rhetorical structure and swap in new facts. The sample supplies transferable voice mechanics (vocabulary, joins, contractions, punctuation, candor markers) for a different kind of piece (such as a cover letter or update email from a few short posts or an unrelated essay), never a fill-in-the-blank shell. When the sample is tiny (for example, three short posts) or from a very different register, ask the author for three to five rough spoken sentences on the actual happenings so the backbone carries real human phrasing alongside the carried marks.
-
-**What the tests showed.** A model writing a whole piece "in the author's voice" from samples read as machine-written every time it was tried. The same voice laid on in layers, over a plain piece built on true things that happened, did not. In the last test twenty-four fresh writers each got this skill, one author's samples and three things that happened, for two authors and three kinds of piece. All twenty-four pieces read as a person's writing, and blind readers gave all twenty-four to the right author. They called nineteen natural and five an impression, and four of those five came from the author who had given one sample. With one sample there is little to carry, so ask for two or three. That was one week, two authors and one checker. Treat it as evidence about how the text reads and never as a promise about any detector.
-
-1. **Get three to five things that happened,** as in No sample yet, step 4. The author's samples do not replace them. Compressed resume bullets, pitch-deck claims, or abstract project summaries are not happenings; if that is all the author gave you, ask for three to five rough sentences telling what actually happened (what broke, who was there, what they did) before drafting.
-2. **Write the plain piece first,** by every rule in that step: the first line that says what the piece is, the things that happened, the ration of always-true words, the same name every time, the stop on a thing that happened. In this mode keep that first line to one sentence of about 20 words in the plain base (30 words at most once you layer the author's opening onto it), and move no fact into it later to make room for voice. Keep the author's own plain wording whenever their notes already read like speech, and never paraphrase a plain human sentence into smoother prose. Simplify only obvious corporate jargon while keeping every fact and number exact, give each paragraph one cause-and-effect story instead of chaining unrelated bullets with "I also...", and leave out extra facts that do not fit a clean story.
-3. **Study the samples before you touch the piece.** Ten lines or fewer, each with a quoted example of ten words or fewer: what they call things, how they join sentences, whether they contract, what they do with numbers, how they speak to the reader, how they open, what they are sure of, what annoys them.
-4. **Lay the voice on in this order, and use every layer the samples support:**
-   - their words for things, swapped into the sentences you already have;
-   - their joins and their contractions, inside those sentences;
-   - their way of opening, on the first line, as long as that line still says what the piece is;
-   - the shape of their sentences, on the always-true sentences.
-5. **Carry their marks, three in all.** From your study pick the habits a reader would know them by: a one-word verdict, a sentence that opens on "And,", a question they ask and then answer, an exclamation mark, a bracketed aside, shorthand for money, a stock phrase of theirs. A piece of 250 words or fewer gets three of these in all, and the carried sentence of step 7 and the stance of step 8 each count as one of the three. A longer piece may carry one more for each further 100 words. Each appears once, never two in one sentence, with at least one full sentence between any two, and none bigger than it is in the samples: if their lists run to three items, so do yours. Use each mark where they would. Look at what it does in the samples: if their exclamation marks sit on warm details and their one-word verdict follows a number that surprises, yours do the same. Their words for things, their contractions and their way of opening are not counted, with one exception: a phrase of theirs that a reader would recognize, such as "right here", is a mark wherever it sits, the first line included. Three is the floor as well as the ceiling. In the tests blind readers gave the pieces that carried these marks to the right author every time and called the pieces without them nobody's. The pieces they called an impression stacked four or more marks into a short piece, or set a mark where the author would not have. Calibrate for register: separate habits that carry across formats (everyday vocabulary, clause joins, contractions, number shorthand, a mid-sentence aside, a bracketed aside, a short verdict of five words or fewer) from platform habits such as hashtags, all-caps stress, dares, or slang. Carry only what fits the target reader's register. Place every mark in the exact grammatical slot the author uses: for example, if the author uses `"and honestly,"` mid-sentence inside a concrete observation, keep it mid-sentence inside a happening rather than turning it into a stiff `"Honestly, I'd..."` opener on an always-true claim. Never place a short verdict adjacent to another short sentence (12 words or fewer) or immediately before a short two-sentence closing line, or it creates a staccato run. A bracketed aside must be a genuine side-note (such as "(we opened Tuesday)" or "(it costs $0)"), never a normal clause of a happening wrapped in parentheses. A mark stays even where a checklist item would flag it, and you name the item in your report.
-6. **Leave the facts alone.** Voice changes wording. It never adds a fact, a number or an event, and it never makes a happening bigger than the author told it.
-7. **At most one sentence carried whole from the samples, and only a short verdict of theirs:** five words or fewer, with not a word changed, set where they would set it. "Seriously." after a number that is hard to believe travels. A longer sentence of theirs belongs to the piece it came from. In the tests both pieces that carried a 13-word sentence of the author's were called an impression by every reader, because it did not follow from the sentence before it. A carried sentence counts in the ration as an always-true sentence.
-8. **One sentence of stance, only where the samples give you one:** something the samples show this author is sure of, grateful for or annoyed by, pointed at this subject. A stance is the author's opinion, so never make one up. If nothing in the samples reaches this subject honestly, carry no stance, make up the three with another mark, and say so in your report. Never invent a generic industry platitude (such as "Teams shouldn't have to deal with manual setup") to fill the slot. Twelve words or fewer, with no fact and no number in it, and never last. Write it fresh: a sentence of theirs with a few words swapped is a carried sentence, and readers hear the original through it. It has to follow from the happening it sits after: if the same line could be dropped into any piece, it does not belong in this one. It counts as always-true for the ration: where the plain piece has an always-true sentence to give up, the stance takes its place. In the tests a long closing line with three facts and a dare in it read as machine-written, and so did a short opinion added to a short piece with nothing taken out. Blind readers called a piece an impression when its stance was a feeling the writer had supplied, such as gratitude for an evening the author had only described.
-9. **Seat every sentence of voice after a whole happening.** That covers the carried sentence, the stance and any other mark that is a sentence of its own, such as a question they ask and answer. Tell the first thing that happened to its end before one appears: nothing sits between the first line and the first happening, and nothing splits a happening in two. Between two happenings there is room for one of them, or for one always-true sentence, and never for two. Leave one gap between happenings empty: a piece with three happenings takes one such sentence in all, and a piece with four takes two. Choose which, leave out a fact that is left over, and let your other marks be ones that live inside a sentence: an aside, an opening word, a punctuation habit. Never cut a happening into two sentences to make room for a mark. In the tests a piece that read as machine-written read as a person's once its stance moved from the middle of the first happening to the end of it, with nothing else changed. Another did once its first line, grown to 41 words to hold the facts that voice had pushed out, was cut to 18. Two three-happening pieces that carried both a stance and an always-true sentence read as machine-written, and each read as a person's with either one taken out.
-10. **The piece still stops on a thing that happened,** unless a structured format needs a plain close as in No sample yet, step 4.
-11. **Their voice, never their sentences.** Run the counter against the samples. In this mode the number has to come out low: at most 15 of every 100 words inside runs taken from the samples. A higher number means you have drifted into reusing their piece.
-12. **Test it before you send it.** Put the piece beside the plain version you started from. If a reader who knows the author could not say which of the two is theirs, you have not carried enough: strengthen the layers of step 4, or trade a mark for one a reader would know them by sooner. Never go past three marks to pass this test.
-13. **Only the author can say it sounds like them.** Tell them which habits you carried and which you left out, and ask them to read it.
-
-```
-python3 bank_check.py PIECE_FILE SAMPLE_FILE [SAMPLE_FILE ...] --at-most 15
-```
-
-Run the checklist on the piece. A habit of the author's that breaks a checklist item stays, and you name the item in your report. Never add an error of your own.
-
-Report the piece, the counter's last line, your study of the samples, what you carried (words, joins, the whole sentence, the stance), the facts you left out, and each question for the author.
-
-## No sample yet
-
-Use this when the author wants a piece in their voice and you hold nothing they wrote. If you hold finished pieces of theirs of another kind, use carried-voice mode.
-
-A model cannot supply a voice. In the same tests, pieces a model wrote from a list of facts did not read as a person's writing: none in twelve different styles from two models, and none from two sets of written rules. What read as the author, every time, was the author's own wording. So get some before you write. Failing that, get three to five things that happened (step 4).
-
-1. **Ask the author to say the piece to you in their own words.** Two or three minutes typed fast or dictated, about 200 words or more, unedited. For a longer piece, ask for about three quarters of the length they want. For persuasive business prose (cover letters, cold outreach emails, executive memos, thought-leadership threads), treat this two-minute spoken dump as the default first step rather than drafting straight from a resume, job description, or summary. Rough is good, and extra gives you room to cut. If it helps, give them four plain questions fitted to the piece: one real situation where something broke and what they did, why this reader or problem matters to them, what others get wrong, and what they want the reader to do. Ask above all for things that happened: who did what, with the numbers.
-2. **Count what they have already typed.** Their request, their notes and their earlier messages to you are their words. Ask before you use them, and leave out anything they would not want printed. If those already come to about 200 words on this subject, you can skip the ask.
-3. **Then use anchor mode** on what they gave you.
-4. **If they would rather not say it themselves, ask for three to five things that happened and write a plain piece around them.** A sentence each is enough: who did what, with the numbers. More is better, because the piece can only be as long as its happenings allow. In the tests a post built on a list of features did not read as a person's writing however it was worded. The same post cut down to its first line and three true things that happened did, every time, and each always-true sentence put back pulled it away again. That was a few dozen pieces in one week, so promise the author nothing. The rules:
-   - The first line says what the piece is, in plain words: an offer, a notice, a request, a thank-you, an apology. "This is a notice about the tool library's move." "I'm asking you to come and volunteer at the archive." It may name the thing and say what it is. It is not a drumroll under item 3, because it carries the piece's job and the thing's name in one sentence. Keep the first line short and direct (under about 20 words) with no summary tail like "covering X, Y, and Z". For personal messages, write in the first person ("I") unless the author asks for third person, and skip empty wrapper openers such as "This is a note on..." or "Here's a quick update on...".
-   - The things that happened come straight after it, as plain past-tense sentences with their numbers.
-   - **Write uncompressed specifics, not sleek summaries.** Spell out the concrete numbers, people, places, and steps in plain everyday sentences of about 12 to 24 words instead of compressing an experience into one polished summary line (`"led cross-functional delivery"` instead becomes `"led four engineers and worked with eight regional branch managers"`). Use full subjects ("I built", not "Built") and plain past-tense clauses joined by "and", "so", or "because" instead of participial metric tails (", cutting X by Y%"), with natural contractions.
-   - **Keep the author's plain wording; only strip stiff corporate jargon.** Whenever the author's notes already sound like natural speech, keep their words rather than paraphrasing them into smoother prose. Only replace obvious corporate or resume buzzwords (`"streamlined operations"`, `"reconciled quarterly variances"`, `"drove cross-functional alignment"`) with plain speech (`"merged three spreadsheets"`, `"checked the monthly totals"`, `"ran the weekly handoff"`), using details the author supplied or asking what they actually did. Compressed resume bullets, pitch-deck claims, and abstract summaries are not plain happenings. If the author sends only dry bullets or a topic with zero plain-spoken stories, ask for three to five rough sentences of what actually happened first. If they want a draft right away anyway, write it plainly and tell them it is more likely to read as mechanical without their own stories or wording.
-   - **Tell one cause-and-effect story per paragraph, never an "I also..." list.** Give each paragraph one concrete situation (what broke or needed doing, what you did, and what happened). Never bolt unrelated accomplishments onto a paragraph with `"I also..."`, `"Outside of X, I also..."`, or `"In addition..."`. Leave leftover facts out rather than chaining bullets.
-   - **Skip AI transition scaffolding.** Do not start sentences with `"Early on,"`, `"Next,"`, `"Later,"`, `"To fix that,"`, `"After that change,"`, `"In that role,"`, or participle openers (`"Using data to..."`, `"By grouping..."`). Start directly with the person, action, or concrete date/place.
-   - **Turn principles and methods into past-tense actions wherever you can.** Instead of stating a rule as an always-true habit (`"I check the logs before changing a setting"`), tell how the author applied it on a real event (`"I checked the logs before changing the setting"`) when the author gave you a real event; otherwise ask for one.
-   - **Ration the always-true facts, by weight.** A fact is always-true when it would be true on any day: what a thing costs, what it does, how many parts it has, where to get it. After the first line, the always-true sentences together may take at most one word in five of the whole piece. Count it: add up the words in those sentences and divide by the words in the piece. Two facts packed into one long sentence weigh the same as two sentences, so packing buys nothing. Put each always-true sentence beside the happening it belongs with, and never set two of them back to back. Check paragraph breaks too: never let an always-true sentence at the end of one paragraph sit directly before an always-true sentence opening the next paragraph. Watch for hidden always-true clauses tucked inside a happening sentence (for example, a present-tense product pitch like "so every order updates the stock count automatically"), and never pad a piece by inserting textbook definitions or explanations the author did not send. A fact that belongs with no happening, such as where to get the thing, goes in the first line. A dated count ("this year 295 volunteers gave 42,284 hours") is a thing that happened, whatever heading the author filed it under. Leave the other facts out. Tell the author which ones you left out, and that one more thing that happened makes room for more. Never pad to a length with facts: a short piece stays short.
-   - **In a how-to,** the list of what is needed and the steps are what the reader came for. Keep them together in the middle, with any caution that belongs to a step beside that step, and leave all of it out of both sides of the ration count. They never come last, so the things that happened split around them: some before, one after.
-   - **Call each thing by the same name every time.** If the thing has a name, use the name again: "slop-scrub" each time, never "the checklist" or "the tool" the second time. "It" is fine, and a lower-case name may start a sentence. In the tests one piece changed how it read on those two swaps alone. This rule stops you from inventing synonym labels ("the platform", "the tool", "the solution") for a named product; do not repeat a product name in every sentence when "it" is clearer, and do not echo an ordinary noun phrase verbatim across two consecutive sentences.
-   - Nobody performs: no jokes, asides, hooks or feelings the author did not supply.
-   - Stop when the things that happened are told, on one of them, unless a structured format requires a plain close below. No lesson, no summing-up and no closing instruction to the reader.
-   - **Structured multi-section formats (cover letters, memos, outreach emails, social threads).** Some formats require a forward-looking claim, a note on how your work fits the role, or a closing line. Lead every paragraph or post with a concrete past-tense happening (or sandwich any short always-true line of 15 words or fewer between two happenings), vary how consecutive paragraphs open, and keep any required close to one plain sentence (`"Thank you for reading, and I'd welcome the chance to talk."`) without stacking short staccato sentences right before it. In a short social thread, write in the first person, put any product name, price, or link in post 1, anchor every post on one concrete event or number, and end the final post on a concrete result rather than a closing promo line.
-   - **Facts and happenings come only from the author. Never make one up and never dress one up.** In the tests, made-up happenings did not read as a person's writing even standing alone. If the author has none to give, write it plainly from the facts and say what is missing.
-
-   Run the checklist, and tell the author the piece is in no one's voice. Do not dress it up to sound like a person you invented, and do not borrow anyone else's samples.
-5. **If they cannot answer right now,** send the ask anyway. If they need something in the meantime, send a plain draft from their facts with it, labeled as in no one's voice.
-6. **Offer to keep what they said** in a file of their own words, once they have looked it over, so the next piece can start from it.
-
-When the job ends in a question to the author, your report is that message: what you need from them, why, and the ways on. Run the checklist on it like any other text that leaves you.
-
 ## Output Format
 
 ```
 SLOP SCRUB REPORT
 =================
 
-VOICE: [USED: project-root VOICE.md | NOT FOUND: offer to build one from two author-selected pieces]
+VOICE: [APPROVED: path | NOT APPROVED: path | NOT FOUND]
 
 1. Word scan: [CLEAN | FOUND: list with line numbers]
 2. Construction scan: [CLEAN | FOUND: shapes and verbs]
@@ -349,6 +219,8 @@ CLEANED TEXT:
 ```
 
 Check and report all 14 items, even when each one is clean.
+
+For a piece you wrote in the author's voice, give the piece first, then what you carried, the facts you left out and your questions for the author, then this report. Offer Setup only when a person asked for a piece in their voice.
 
 ## Severity (when prioritizing fixes)
 
@@ -383,13 +255,32 @@ Check and report all 14 items, even when each one is clean.
 - Contractions or expanded forms that sound wrong for this author
 - Two short verdict-like sentences when the rewrite threshold is unmet
 
+## Setup: teach it the author's voice
+
+Run this once per author, before the first piece in their voice. Run it again when they add samples or say the pieces have stopped sounding like them. On a re-run keep the file: add the new samples and their traits, update the voice sheet, keep every rule and approved piece, and leave the approval line alone unless the author says the pieces stopped sounding like them.
+
+1. **Ask for their writing.** Three or more finished pieces they wrote themselves, in at least two lengths: short is under 100 words, medium is 100 to 300, long is over 300. Text an AI wrote or polished is not a sample. With fewer than three pieces, or only one length, ask for more and stop here. An existing `VOICE.md` that holds samples and no approval line is a start: use its samples and ask for what is missing.
+2. **Start the voice file.** Save it as `VOICE.md` in the project's top folder, or as `~/.slop-scrub/VOICE.md` when the author wants one file for every project. Give it these sections, in order:
+   - `## Status`, holding the line `Approved by the author: not yet` and the line `Lengths approved:`.
+   - `## Reader and words to avoid`: who reads this author, and the words or phrases they never use. Ask.
+   - `## Samples`: each sample word for word in its own fenced block under its own heading, with its kind, its word count and its length. A sample stays as written, typos included.
+   - `## Voice sheet`, `## Rules from the author's corrections` and `## Approved test pieces`, filled in by the steps below.
+3. **Study each sample.** Under each one, list the traits it shows. Every trait gets a quoted line of ten words or fewer from that sample and a weight from 1 to 5 for how strongly the sample shows it. A trait with no quote behind it does not go in. The weights show which samples to lean on for which length and kind of piece.
+4. **Write the voice sheet** from all the samples together, in ten lines or fewer, each with a quote of ten words or fewer: what they call things, how they join sentences, whether they contract, what they do with numbers, how they speak to the reader, how they open, what they are sure of, what annoys them. Leave out a line the samples do not show. Then list their marks, each with a quote, the slot it sits in and, if you saw it on one platform only, which one.
+5. **Write three test pieces, one short, one medium and one long,** on topics the samples do not cover. Ask the author for three things they might write about, with what happened and what they think: about three rough sentences for the short one, six for the medium and twelve for the long, because a piece can only be as long as its material. If they say "you pick", use an invented scenario and label the piece a test with made-up facts. Each piece is written by a separate helper that gets this whole file, the voice file and its own topic with the author's lines on it, and nothing about the other two pieces. Tell the helper that this is a Setup test piece, that the voice file is not approved yet and that is expected, and that it hands the piece back to you and brings any question to you. Use a sub-agent where your tool has them. Where it does not, write each piece in its own pass without looking at the others.
+6. **Show the author all three, with word counts, and ask of each: does this sound like you? Yes, or no and why.** Write each reason into the voice file word for word, with the rule it becomes. "Doesn't sound like me" gives you nothing to fix, so ask what they would never write.
+7. **Rewrite only the lengths that got a no,** following the new rules, and show them again. Keep going until the author says yes to all three. There is no round limit. If one length keeps failing, ask for another sample of that length.
+8. **On yes,** save the three pieces under `## Approved test pieces`, each headed with its length, its topic, the date and the words `made-up facts` where you picked the scenario. Set `Approved by the author:` to today's date as `YYYY-MM-DD`, and list the lengths after `Lengths approved:`. Tell the author where the file is and that they can edit it by hand.
+
 ## Rules
 
-- Read any project voice guide before editing. Read a project-root `VOICE.md` in full on every run and honor any words and phrases the author avoids. Use the samples to match the author's range of sentence lengths, use of contractions, choice of `I` or `we`, and punctuation within the checklist rules. Preserve their directness and vocabulary. Compare the edited copy with the full range of the approved samples.
-- Keep approved samples verbatim. When `VOICE.md` is absent, edit from the supplied material, state the file's absence in the report, and offer to build one from two short pieces the author selects. Never invent a voice, details, or samples for the author.
+- Keep the author's samples word for word. Never edit a sample, and never write one for the author.
+- When you check a draft by the voice file's author, use the samples to match their range of sentence lengths, use of contractions, choice of `I` or `we`, and punctuation within the checklist rules. Preserve their directness and vocabulary.
 - When a paragraph needs rebuilding, use the author's supplied facts in the order the author would tell them. A swap of synonyms leaves the paragraph's structure and claims in place.
-- Use the full checklist even if the local linter reports zero findings. The editor still decides whether each sentence serves the reader.
-- The strongest basis for the edit is the author's own wording, supported by their facts and approved samples. A scrub cannot guarantee a detector verdict. Never add typos, odd punctuation, invisible characters, look-alike characters, or grammar errors to change a score.
+- Use the full checklist even if the local linter (`slop_lint.py`, beside this file) reports zero findings. The editor still decides whether each sentence serves the reader.
+- A scrub cannot guarantee how any detector reads a text.
 - Sweep the draft for em and en dashes again when the edits are complete.
 - If the user asks you to scrub a draft and you can't find one to scrub, ask. Don't invent text to scrub.
 - Never apologize for finding slop. Finding it is the job. Reporting "clean" when you didn't actually check is the failure.
+
+> **Not using Claude Code?** This file works as plain instructions in any tool. See the [README](../../README.md) for how to run it as a prompt, a hook or a CI check.

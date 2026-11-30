@@ -1,25 +1,70 @@
-# Voice guide
+# Voice file
 
-## Reader
+slop-scrub fills this file in during Setup, and you can edit it by hand at any time. Keep it as `VOICE.md` in a project's top folder, or as `~/.slop-scrub/VOICE.md` to share it across every project.
 
-One line describing who the writing is for.
+## Status
 
-## Approved writing samples
+Approved by the author: not yet
+Lengths approved:
 
-Paste two or three short pieces you wrote and approved. Keep each sample verbatim. Choose pieces that show the voice you want the scrubber to preserve.
+## Reader and words to avoid
 
-### Sample 1
+Reader: [Who the writing is for.]
+Never use: [Words and phrases you never use.]
 
-[Paste a short, approved piece of your writing.]
+## Samples
 
-### Sample 2
+Three or more finished pieces you wrote yourself, in at least two lengths (short is under 100 words, medium is 100 to 300, long is over 300). Each one stays word for word, typos included.
 
-[Paste a second short, approved piece of your writing.]
+### Sample 1: [kind of piece], [word count] words, [short, medium or long]
 
-### Sample 3 (optional)
+```text
+[Paste the piece.]
+```
 
-[Paste a third short, approved piece of your writing.]
+Traits this sample shows:
+- [Trait]: "[a line of ten words or fewer from this sample]" (weight [1 to 5])
 
-## Words and phrases you never use (optional)
+### Sample 2: [kind of piece], [word count] words, [short, medium or long]
 
-[List the words and phrases you never use.]
+```text
+[Paste the piece.]
+```
+
+Traits this sample shows:
+- [Trait]: "[a line of ten words or fewer from this sample]" (weight [1 to 5])
+
+### Sample 3: [kind of piece], [word count] words, [short, medium or long]
+
+```text
+[Paste the piece.]
+```
+
+Traits this sample shows:
+- [Trait]: "[a line of ten words or fewer from this sample]" (weight [1 to 5])
+
+## Voice sheet
+
+Each line carries a quote of ten words or fewer. A line your samples don't show is left out.
+
+- Words for things: [what you call things] "[quote]"
+- Joins: [how you join sentences] "[quote]"
+- Contractions: [whether you contract] "[quote]"
+- Numbers: [what you do with numbers] "[quote]"
+- Speaking to the reader: [how you address them] "[quote]"
+- Openings: [how you open] "[quote]"
+- Sure of: [what you're sure of] "[quote]"
+- Annoyed by: [what annoys you] "[quote]"
+
+Marks, the habits a reader would know you by:
+- [Mark]: "[quote]". Where it sits: [slot]. [The one platform it shows up on, if only one.]
+
+## Rules from the author's corrections
+
+- [Date]: "[Your reason, word for word.]" Rule: [what the writer does differently].
+
+## Approved test pieces
+
+### [short, medium or long], [topic], approved [date], [your facts or made-up facts]
+
+[The piece you said sounds like you.]
