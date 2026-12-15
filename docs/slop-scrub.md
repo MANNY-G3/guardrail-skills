@@ -47,6 +47,8 @@ Every fact, name, number, event and opinion comes from you. When what you gave i
 
 Only you can say whether it sounds like you. A yes adds the piece to your approved pieces, and a "no, because ..." becomes a new rule that it follows in the rewrite.
 
+**A draft another agent wrote for you gets rewritten, too.** Say a helper agent, or a skill with no voice step, hands over a finished draft that you'll send under your own name. The 14 checks take out the marks of machine writing, and they can't make that draft sound like you. So when you have an approved voice file, the skill uses the draft for its facts only, writes the plain piece again and lays your voice on. With no approved voice file it runs the checks, hands the draft over and tells you it's in no one's voice yet.
+
 In the test of 2026-11-30, 14 of 16 pieces written this way for two authors scored human on one of the leading AI writing detectors, at 71 to 489 words, and three AI readers that saw no names matched all 12 pieces they were shown to the right author. Both misses came from one request, a post of about 400 words that was mostly a list of test results. That was one afternoon, two authors and one detector, so treat it as evidence about how the text reads and never as a promise.
 
 ### As a hook in Claude Code and Codex

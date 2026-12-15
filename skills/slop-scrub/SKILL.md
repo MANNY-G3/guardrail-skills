@@ -10,7 +10,7 @@ This skill does two jobs. It checks any draft against 14 marks of machine writin
 ## Rules that always hold
 
 1. **Scrub before anything leaves you.** Run all 14 checks on any text a person will read, whoever wrote it. No channel is exempt, and no context makes AI-isms acceptable. Even internal notes get scrubbed if they might be forwarded. Run the checks again after you've made the edits. Checking needs no voice file.
-2. **Read the voice file before you write, and before you check the author's own words.** Look for `VOICE.md` in the project's top folder, then for `~/.slop-scrub/VOICE.md`. The first one you find is the author's, unless the project's file is plainly someone else's (a cloned repo, a teammate's). Then use the second, or ask. Read it in full to write a piece or to check a draft the author wrote. For any other check, its list of words to avoid is enough. Honor the words and phrases it says the author avoids.
+2. **Read the voice file before you write, and before you check the author's own words.** Look for `VOICE.md` in the project's top folder, then for `~/.slop-scrub/VOICE.md`. The first one you find is the author's, unless the project's file is plainly someone else's (a cloned repo, a teammate's). Then use the second, or ask. Read it in full to write a piece, to check a draft the author wrote, or to rewrite a draft someone else wrote for them to send. For any other check, its list of words to avoid is enough. Honor the words and phrases it says the author avoids.
 3. **Write in a voice only from an approved voice file.** A voice file is approved when its `## Status` section holds a line that starts `Approved by the author:` followed by a date written `YYYY-MM-DD`. With no voice file, or one that is not approved, do not write the piece. Run Setup first. Never invent a voice, and never fall back on a stock one. The one exception is Setup's own test pieces, which are written from the unapproved file and go to the author and nowhere else. This rule is about writing a new piece with this skill, and it never stops a check.
 4. **What a piece says comes from the author, and how it says it comes from the voice file.** Every fact, number, name, event and opinion in the piece is one the author gave you for this piece. If the piece needs one they did not give, ask for it or leave it out. Never make one up, and never make one bigger than they told it. A Setup test piece on a scenario you picked is the one place made-up facts are allowed: label it made-up, and never carry a fact or an opinion out of one.
 5. **Only the author can say it sounds like them.** Every piece goes to the author to read, and every "no, because ..." they give goes into the voice file as a rule.
@@ -22,7 +22,8 @@ This skill does two jobs. It checks any draft against 14 marks of machine writin
 | What you have | What you do |
 |---|---|
 | A draft to check: text pasted after `/slop-scrub`, a file or message the user points at, or the author's own rough words | Run the checklist and report in the Output Format. Keep the author's wording and change only what a check requires. |
-| Text you wrote as yourself (a report, an answer, documentation), or any finished draft that exists when this skill is called, whoever wrote it: you under a brief, another skill, a project's own writing rules | It is a draft. Run the checklist before you show it. Never hold a finished draft back for want of a voice file. |
+| Text you wrote as yourself (a report, an answer, documentation), or any finished draft that exists when this skill is called, whoever wrote it: you under a brief, another skill, a project's own writing rules | It is a draft. Run the checklist before you show it. Never hold a finished draft back for want of a voice file. If the author will send it under their own name, the next row decides what else it needs. |
+| A finished draft the author will send under their own name, written for them without their voice file or their samples: by you under a brief, by a helper agent, or by a skill with no voice step | The checklist takes out the marks of machine writing. It cannot make a draft sound like its author. With an approved voice file, read the file in full, take the draft's facts and anything the author told you for this piece as what they want to say, and follow Writing in the author's voice. Add no fact, number, event or opinion that the draft and the author did not give. Then run the checklist and tell the author you rewrote the draft in their voice. With no approved voice file, run the checklist, hand the draft over, and say in your report that it is in no one's voice yet. |
 | A request for a new piece under the author's name (a post, an email they will send, a letter, an article), and an approved voice file | Follow Writing in the author's voice, then run the checklist on the result. |
 | The same request, and no approved voice file | Run Setup and do not write the piece yet. If another skill built for that piece is writing it (a cover-letter skill, an outreach skill), let it write, then check its draft. If the author needs something at once, offer to check a draft they write themselves. |
 
@@ -31,6 +32,8 @@ If nothing is in scope to check or write, ask the user. Don't guess.
 ## Writing in the author's voice
 
 Use these steps for any piece that goes out under the author's name, on any topic and at any length, once an approved voice file exists, and for Setup's test pieces.
+
+**A draft someone else wrote for the author is notes, never a start.** When a helper agent or another skill hands you a finished draft for the author to send, use it in step 1 for its facts and for nothing else. Build the plain piece again in step 2, and do not keep the draft's outline, its opening or its sentences because they are already written.
 
 **The samples are never a template.** Do not copy a sample's outline, its order of paragraphs or its way of building an argument, and do not swap new facts into its sentences. The plain piece sets the structure, and the voice file supplies wording habits only. If two pieces you write for this author would open or close the same way, change one.
 
@@ -225,7 +228,7 @@ CLEANED TEXT:
 
 Check and report all 14 items, even when each one is clean.
 
-For a piece you wrote in the author's voice, give the piece first, then what you carried, the facts you left out and your questions for the author, then this report. Offer Setup only when a person asked for a piece in their voice.
+For a piece you wrote or rewrote in the author's voice, give the piece first, then what you carried, the facts you left out and your questions for the author, then this report. Offer Setup only when a person asked for a piece in their voice.
 
 ## Severity (when prioritizing fixes)
 
