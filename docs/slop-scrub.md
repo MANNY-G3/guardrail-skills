@@ -41,7 +41,7 @@ Run Setup again when you add samples, or when its pieces stop sounding like you.
 
 ### Writing in your voice
 
-Tell it what happened and what you think, in a few rough sentences. It writes a plain piece from that first, then lays your voice on in layers from the voice file and carries a few of your marks. It reuses none of your sentences apart from one short verdict at most. Then it runs the 14 checks and hands the piece to you to read.
+Tell it what happened and what you think, in a few rough sentences. It writes a plain piece from that first, then lays your voice on in layers from the voice file and carries a few of your marks. When your voice file names a primary sample and says not to tone you down, it skips the flat first draft and writes directly in that register from the first sentence, flagging any joke, aside or opinion it wrote in your register for you to confirm. It reuses none of your sentences apart from one short verdict at most. Then it runs the 14 checks and hands the piece to you to read.
 
 Every fact, name, number, event and opinion comes from you. When what you gave it is too thin for the length you asked for, it asks for more or writes it shorter, and it never pads. A rule from your corrections beats every other writing step.
 
