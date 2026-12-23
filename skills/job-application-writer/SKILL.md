@@ -134,6 +134,8 @@ Write the plain letter first in both voice cases, and in case A put the voice on
 
 ## Step 5: Voice
 
+**Precedence with `slop-scrub`:** When `slop-scrub` is installed beside this skill and an approved `VOICE.md` names an unfiltered primary register (under `slop-scrub`'s "The author's register comes first"), that voice file's register, cadence, and closing move win over this skill's plain-register defaults below. Flag any joke, aside, or opinion written in the author's register for them to confirm. Every fact, number, employer, title, and date still obeys Rule zero.
+
 **Never treat a writing sample as a template.** Never copy its outline, its order or number of paragraphs, its rhythm or its stories, and never pour the user's facts into its sentences. This holds when the sample is an old cover letter of theirs too. Its facts are theirs to use and its voice may carry. Its feelings and its reasons for applying stay out, and the new letter gets its own plan from Step 4.
 
 **A sample is not an account.** Three posts on another subject tell you how the user writes and nothing about the work, and in the tests a voice laid on a bullets-only letter didn't change how it read. An account in their words already carries their voice, so with an account you need few marks.
